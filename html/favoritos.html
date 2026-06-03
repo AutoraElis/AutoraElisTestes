@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favoritos | Autora Elis</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/menu.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <style>
+        .page-hero { text-align:center; padding:4.5rem 5% 1.5rem; }
+        .page-hero h2 { font-family:'Cinzel',serif; color:var(--magenta-dark); font-size:2.8rem; margin-bottom:.4rem; }
+        .page-hero .sub { font-family:'Great Vibes',cursive; font-size:2.2rem; color:var(--green-olive); display:block; margin-bottom:1rem; }
+        .page-hero p { color:#666; max-width:620px; margin:0 auto; line-height:1.7; }
+
+        /* Tab navigation */
+        .tabs {
+            display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;
+            padding:2.5rem 5% 0;
+        }
+        .tab-btn {
+            padding:10px 24px;
+            border:2px solid var(--green-light);
+            background:transparent;
+            border-radius:50px;
+            font-family:'Cinzel',serif;
+            font-size:.85rem;
+            letter-spacing:.5px;
+            color:var(--text-dark);
+            cursor:pointer;
+            transition:all .25s;
+        }
+        .tab-btn.active, .tab-btn:hover {
+            background:var(--magenta-dark);
+            border-color:var(--magenta-dark);
+            color:#fff;
+        }
+
+        /* Content sections */
+        .fav-section { display:none; padding:3rem 5% 5rem; max-width:1200px; margin:0 auto; }
+        .fav-section.active { display:block; }
+
+        .section-intro {
+            text-align:center;
+            margin-bottom:2.5rem;
+        }
+        .section-intro h3 { font-family:'Cinzel',serif; color:var(--magenta-dark); font-size:1.8rem; margin-bottom:.4rem; }
+        .section-intro p { color:#666; font-size:.95rem; }
+
+        /* Generic grid */
+        .fav-grid {
+            display:grid;
+            grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+            gap:2rem;
+        }
+
+        /* Book card */
+        .fav-book {
+            background:#fff;
+            border-radius:14px;
+            overflow:hidden;
+            box-shadow:0 6px 20px rgba(0,0,0,.06);
+            border-bottom:4px solid var(--pink);
+            transition:transform .3s;
+        }
+        .fav-book:hover { transform:translateY(-6px); }
+        .fav-book img { width:100%; height:300px; object-fit:cover; }
+        .fav-book-info { padding:1.4rem; }
+        .fav-book-info h4 { font-family:'Cinzel',serif; color:var(--magenta-dark); font-size:1.1rem; margin-bottom:.2rem; }
+        .fav-book-info .autor { font-size:.85rem; color:var(--green-olive); font-style:italic; margin-bottom:.6rem; display:block; }
+        .fav-book-info p { font-size:.88rem; color:#555; line-height:1.6; }
+
+        /* Quote card */
+        .fav-quote {
+            background:#fff;
+            border-radius:14px;
+            padding:2rem;
+            box-shadow:0 6px 20px rgba(0,0,0,.06);
+            border-top:4px solid var(--green-olive);
+            position:relative;
+        }
+        .fav-quote .qt-icon { font-size:3rem; color:var(--green-light); opacity:.4; line-height:1; margin-bottom:.5rem; }
+        .fav-quote p { font-size:1rem; color:var(--text-dark); line-height:1.8; font-style:italic; margin-bottom:1rem; }
+        .fav-quote .qt-author { font-family:'Cinzel',serif; color:var(--magenta-dark); font-size:.85rem; }
+        .fav-quote .qt-obra { font-size:.78rem; color:#999; display:block; }
+
+        /* Film card */
+        .fav-film {
+            background:#fff;
+            border-radius:14px;
+            overflow:hidden;
+            box-shadow:0 6px 20px rgba(0,0,0,.06);
+            border-bottom:4px solid var(--magenta-dark);
+            transition:transform .3s;
+        }
+        .fav-film:hover { transform:translateY(-6px); }
+        .film-cover {
+            height:180px;
+            display:flex; align-items:center; justify-content:center;
+            font-size:3.5rem;
+        }
+        .film-cover.c1 { background:linear-gradient(135deg,#1a1a2e,#16213e); }
+        .film-cover.c2 { background:linear-gradient(135deg,#2d1b33,#5c1a5e); }
+        .film-cover.c3 { background:linear-gradient(135deg,#0d2137,#1a4a7a); }
+        .film-cover.c4 { background:linear-gradient(135deg,#1f1f1f,#3a1a1a); }
+        .film-cover.c5 { background:linear-gradient(135deg,#1a2e1a,#2d5a2d); }
+        .film-cover.c6 { background:linear-gradient(135deg,#2e1a0d,#5a3a1a); }
+        .fav-film-info { padding:1.3rem; }
+        .fav-film-info h4 { font-family:'Cinzel',serif; color:var(--magenta-dark); font-size:1rem; margin-bottom:.3rem; }
+        .fav-film-info .tipo { font-size:.75rem; color:var(--green-olive); font-family:'Cinzel',serif; letter-spacing:1px; display:block; margin-bottom:.6rem; }
+        .fav-film-info p { font-size:.85rem; color:#555; line-height:1.6; }
+
+        /* Musica card */
+        .fav-musica {
+            background:#fff;
+            border-radius:14px;
+            padding:1.5rem;
+            box-shadow:0 6px 20px rgba(0,0,0,.06);
+            border-left:5px solid var(--pink);
+            display:flex;
+            gap:1rem;
+            align-items:flex-start;
+            transition:transform .3s;
+        }
+        .fav-musica:hover { transform:translateX(4px); }
+        .musica-icon {
+            width:52px; height:52px; border-radius:50%;
+            background:var(--green-olive);
+            display:flex; align-items:center; justify-content:center;
+            color:#fff; font-size:1.3rem; flex-shrink:0;
+        }
+        .musica-info h4 { font-family:'Cinzel',serif; color:var(--text-dark); font-size:1rem; margin-bottom:.2rem; }
+        .musica-info .artista { font-size:.83rem; color:var(--magenta-dark); font-style:italic; display:block; margin-bottom:.4rem; }
+        .musica-info p { font-size:.83rem; color:#666; line-height:1.5; }
+    </style>
+</head>
+<body>
+
+        <section class="menu menu--circle">
+      <input type="checkbox" id="menu__active"/>
+      <label for="menu__active" class="menu__active">
+        <div class="menu__toggle"><div class="icon"><div class="hamburger"></div></div></div>
+        <input type="radio" name="arrow--up" id="degree--up-0"/>
+        <input type="radio" name="arrow--up" id="degree--up-1"/>
+        <input type="radio" name="arrow--up" id="degree--up-2"/>
+        <div class="menu__listings"><ul class="circle">
+            <li><div class="placeholder"><div class="upside"><a href="../index.html" class="button" title="Página Inicial"><i class="fa-solid fa-house"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="sobreAutora.html" class="button" title="Sobre a Autora"><i class="fa-solid fa-user-pen"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="livros.html" class="button" title="Obras"><i class="fa-solid fa-book-open-reader"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="personagens.html" class="button" title="Personagens"><i class="fa-solid fa-masks-theater"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="textos.html" class="button" title="Textos &amp; Inspirações"><i class="fa-solid fa-feather-pointed"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="onde_comprar.html" class="button" title="Onde Comprar"><i class="fa-solid fa-bag-shopping"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="playlists.html" class="button" title="Playlists"><i class="fa-solid fa-headphones"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="depoimentos.html" class="button" title="Depoimentos"><i class="fa-solid fa-star"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="contato.html" class="button" title="Contato"><i class="fa-regular fa-paper-plane"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="https://instagram.com/" target="_blank" class="button" title="Instagram"><i class="fa-brands fa-instagram"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="favoritos.html" class="button" title="Favoritos"><i class="fa-solid fa-heart"></i></a></div></div></li>
+        </ul></div>
+        <div class="menu__arrow menu__arrow--top"><ul><li>
+            <label for="degree--up-0"><div class="arrow"></div></label>
+            <label for="degree--up-1"><div class="arrow"></div></label>
+            <label for="degree--up-2"><div class="arrow"></div></label>
+        </li></ul></div>
+      </label>
+    </section>
+
+    <header>
+        <h1>AUTORA ELIS</h1>
+        <div class="cursive">Romance & Fantasia</div>
+    </header>
+    <!-- Marquee Ribbon -->
+    <div class="marquee-wrapper">
+        <div class="marquee-content">
+            <span class="marquee-text">✿ LITERATURA ROMÂNTICA ✿</span>
+            <span class="marquee-text">CRIANDO MUNDOS</span>
+            <span class="marquee-text">✿ EMOÇÕES REAIS ✿</span>
+            <span class="marquee-text">FICÇÃO APAIXONANTE</span>
+            <span class="marquee-text">✿ LITERATURA ROMÂNTICA ✿</span>
+            <span class="marquee-text">CRIANDO MUNDOS</span>
+            <span class="marquee-text">✿ EMOÇÕES REAIS ✿</span>
+            <span class="marquee-text">FICÇÃO APAIXONANTE</span>
+        </div>
+    </div>
+
+    <div class="page-hero">
+        <h2>Favoritos</h2>
+        <span class="sub">As coisas que me fazem sonhar...</span>
+        <p>Uma janela para o meu mundo interior — os livros que li e amei, as frases que ficaram, os filmes que chorei e as músicas que me transportam. Tudo isso alimenta as histórias que escrevo.</p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="livros"><i class="fa-solid fa-book"></i> Livros</button>
+        <button class="tab-btn" data-tab="frases"><i class="fa-solid fa-quote-left"></i> Frases</button>
+        <button class="tab-btn" data-tab="filmes"><i class="fa-solid fa-film"></i> Filmes &amp; Séries</button>
+        <button class="tab-btn" data-tab="musicas"><i class="fa-solid fa-music"></i> Músicas</button>
+    </div>
+
+    <!-- LIVROS -->
+    <div class="fav-section active" id="tab-livros">
+        <div class="section-intro">
+            <h3>Livros que me marcaram</h3>
+            <p>Cada um desses livros deixou uma marca na escritora que me tornei.</p>
+        </div>
+        <div class="fav-grid">
+            <div class="fav-book">
+                <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&q=80&w=600" alt="Cidade dos Ossos">
+                <div class="fav-book-info">
+                    <h4>Cidade dos Ossos</h4>
+                    <span class="autor">Cassandra Clare</span>
+                    <p>O universo dos Caçadores de Sombras é uma das maiores inspirações para o meu próprio mundo de fantasia. Jace e Clary são referências que vivem na minha cabeça.</p>
+                </div>
+            </div>
+            <div class="fav-book">
+                <img src="https://images.unsplash.com/photo-1495640388908-05fa85288e61?auto=format&fit=crop&q=80&w=600" alt="Orgulho e Preconceito">
+                <div class="fav-book-info">
+                    <h4>Orgulho e Preconceito</h4>
+                    <span class="autor">Jane Austen</span>
+                    <p>O livro que provou que a tensão romântica bem construída nunca envelhece. Elizabeth e Darcy são o casal perfeito da literatura.</p>
+                </div>
+            </div>
+            <div class="fav-book">
+                <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&q=80&w=600" alt="O Nome do Vento">
+                <div class="fav-book-info">
+                    <h4>O Nome do Vento</h4>
+                    <span class="autor">Patrick Rothfuss</span>
+                    <p>A prova de que fantasia e romance podem andar de mãos dadas com uma prosa absolutamente deslumbrante. Um dos livros mais bonitos que já li.</p>
+                </div>
+            </div>
+            <div class="fav-book">
+                <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&q=80&w=600" alt="A Culpa É das Estrelas">
+                <div class="fav-book-info">
+                    <h4>A Culpa É das Estrelas</h4>
+                    <span class="autor">John Green</span>
+                    <p>Me lembrou que histórias de amor podem ser intensas e dolorosas ao mesmo tempo — e que essa dor é o que torna o amor tão real.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FRASES -->
+    <div class="fav-section" id="tab-frases">
+        <div class="section-intro">
+            <h3>Frases que moram em mim</h3>
+            <p>Palavras que reli tantas vezes que ficaram gravadas na alma.</p>
+        </div>
+        <div class="fav-grid">
+            <div class="fav-quote">
+                <div class="qt-icon">"</div>
+                <p>Não existe nada mais íntimo neste mundo do que a mente de outra pessoa.</p>
+                <span class="qt-author">Cassandra Clare</span>
+                <span class="qt-obra">Cidade dos Ossos</span>
+            </div>
+            <div class="fav-quote">
+                <div class="qt-icon">"</div>
+                <p>É um verdade universalmente reconhecida que um homem solteiro e rico deve estar à procura de uma esposa.</p>
+                <span class="qt-author">Jane Austen</span>
+                <span class="qt-obra">Orgulho e Preconceito</span>
+            </div>
+            <div class="fav-quote">
+                <div class="qt-icon">"</div>
+                <p>Escrevo porque não sei o que penso até que leia o que digo.</p>
+                <span class="qt-author">Flannery O'Connor</span>
+                <span class="qt-obra">Sobre a escrita</span>
+            </div>
+            <div class="fav-quote">
+                <div class="qt-icon">"</div>
+                <p>Um livro deve ser o machado para o mar gelado dentro de nós.</p>
+                <span class="qt-author">Franz Kafka</span>
+                <span class="qt-obra">Carta a Oskar Pollak</span>
+            </div>
+            <div class="fav-quote">
+                <div class="qt-icon">"</div>
+                <p>Não tenho medo de tempestades, pois estou aprendendo a navegar o meu navio.</p>
+                <span class="qt-author">Louisa May Alcott</span>
+                <span class="qt-obra">Mulherzinhas</span>
+            </div>
+            <div class="fav-quote">
+                <div class="qt-icon">"</div>
+                <p>As palavras são, na minha nada humilde opinião, nossa fonte inesgotável de magia.</p>
+                <span class="qt-author">J.K. Rowling</span>
+                <span class="qt-obra">Harry Potter e o Cálice de Fogo</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- FILMES -->
+    <div class="fav-section" id="tab-filmes">
+        <div class="section-intro">
+            <h3>Filmes &amp; Séries favoritos</h3>
+            <p>Histórias visuais que também alimentam minha imaginação.</p>
+        </div>
+        <div class="fav-grid">
+            <div class="fav-film">
+                <div class="film-cover c1"><span>🏰</span></div>
+                <div class="fav-film-info">
+                    <h4>Shadowhunters</h4>
+                    <span class="tipo">SÉRIE</span>
+                    <p>A adaptação do universo que tanto amo. Os personagens ganharam vida e roubar cenas da minha imaginação.</p>
+                </div>
+            </div>
+            <div class="fav-film">
+                <div class="film-cover c2"><span>🌹</span></div>
+                <div class="fav-film-info">
+                    <h4>Orgulho e Preconceito</h4>
+                    <span class="tipo">FILME · 2005</span>
+                    <p>Keira Knightley e Matthew Macfadyen. A cena da chuva no fim é perfeita. Relevo toda vez que preciso de inspiração.</p>
+                </div>
+            </div>
+            <div class="fav-film">
+                <div class="film-cover c3"><span>⚡</span></div>
+                <div class="fav-film-info">
+                    <h4>Outlander</h4>
+                    <span class="tipo">SÉRIE</span>
+                    <p>Romance épico que atravessa séculos. Prova que amor verdadeiro não tem prazo de validade.</p>
+                </div>
+            </div>
+            <div class="fav-film">
+                <div class="film-cover c4"><span>🌙</span></div>
+                <div class="fav-film-info">
+                    <h4>Twilight</h4>
+                    <span class="tipo">SAGA · FILMES</span>
+                    <p>Sim, sou fã! A saga que abriu as portas para milhares de leitoras descobrirem o romance paranormal. Sem vergonha.</p>
+                </div>
+            </div>
+            <div class="fav-film">
+                <div class="film-cover c5"><span>🗡️</span></div>
+                <div class="fav-film-info">
+                    <h4>The Witcher</h4>
+                    <span class="tipo">SÉRIE</span>
+                    <p>A construção de mundo e os dilemas morais do Geralt são referências para como construo meus anti-heróis.</p>
+                </div>
+            </div>
+            <div class="fav-film">
+                <div class="film-cover c6"><span>💫</span></div>
+                <div class="fav-film-info">
+                    <h4>Bridgerton</h4>
+                    <span class="tipo">SÉRIE</span>
+                    <p>Romance de época com tensão irresistível. Simon e Daphne redefiniram o que é química entre personagens para mim.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MUSICAS -->
+    <div class="fav-section" id="tab-musicas">
+        <div class="section-intro">
+            <h3>Músicas que me transportam</h3>
+            <p>Cada uma dessas canções já me fez parar de escrever só para sentir.</p>
+        </div>
+        <div class="fav-grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">
+            <div class="fav-musica">
+                <div class="musica-icon"><i class="fa-solid fa-music"></i></div>
+                <div class="musica-info">
+                    <h4>A Thousand Years</h4>
+                    <span class="artista">Christina Perri</span>
+                    <p>A música de amor mais perfeita já escrita. Ouço sempre que escrevo cenas de reencontro.</p>
+                </div>
+            </div>
+            <div class="fav-musica">
+                <div class="musica-icon" style="background:var(--magenta-dark)"><i class="fa-solid fa-music"></i></div>
+                <div class="musica-info">
+                    <h4>Skinny Love</h4>
+                    <span class="artista">Bon Iver</span>
+                    <p>Para escrever cenas de despedida e dor. Essa música parte o coração de um jeito necessário.</p>
+                </div>
+            </div>
+            <div class="fav-musica">
+                <div class="musica-icon" style="background:var(--pink)"><i class="fa-solid fa-music"></i></div>
+                <div class="musica-info">
+                    <h4>Exile</h4>
+                    <span class="artista">Taylor Swift ft. Bon Iver</span>
+                    <p>Dois pontos de vista de um mesmo amor perdido. Referência direta para como escrevo perspectivas duplas.</p>
+                </div>
+            </div>
+            <div class="fav-musica">
+                <div class="musica-icon" style="background:#5a3a8a"><i class="fa-solid fa-music"></i></div>
+                <div class="musica-info">
+                    <h4>Runaway</h4>
+                    <span class="artista">Aurora</span>
+                    <p>Mágica, etérea e inexplicavelmente emocionante. A trilha sonora perfeita para mundos de fantasia.</p>
+                </div>
+            </div>
+            <div class="fav-musica">
+                <div class="musica-icon" style="background:var(--text-dark)"><i class="fa-solid fa-music"></i></div>
+                <div class="musica-info">
+                    <h4>Experience</h4>
+                    <span class="artista">Ludovico Einaudi</span>
+                    <p>Instrumental puro. Quando começo a ouvir essa música, as palavras saem sozinhas.</p>
+                </div>
+            </div>
+            <div class="fav-musica">
+                <div class="musica-icon" style="background:#b5451b"><i class="fa-solid fa-music"></i></div>
+                <div class="musica-info">
+                    <h4>lovely</h4>
+                    <span class="artista">Billie Eilish &amp; Khalid</span>
+                    <p>Para os momentos mais sombrios das histórias. Delicada e pesada ao mesmo tempo — como a vida.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <h2 style="margin-bottom:1rem;">LISE ELIS</h2>
+        <span class="cursive">Obrigada por fazer parte do meu mundo.</span>
+    </footer>
+
+    <script>
+        const tabs = document.querySelectorAll('.tab-btn');
+        const sections = document.querySelectorAll('.fav-section');
+        tabs.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabs.forEach(b => b.classList.remove('active'));
+                sections.forEach(s => s.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+            });
+        });
+    </script>
+
+</body>
+</html>

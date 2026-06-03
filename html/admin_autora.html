@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel da Autora | Adicionar Textos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-light: #EDF1ED;
+            --magenta-dark: #A6215F;
+            --pink: #BF5E8B;
+            --green-olive: #8DA632;
+            --green-light: #ACBF65;
+            --text-dark: #2C352D;
+        }
+
+        body {
+            font-family: 'Lora', serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .admin-container {
+            background-color: #fff;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            width: 100%;
+            max-width: 600px;
+            border-top: 6px solid var(--magenta-dark);
+        }
+
+        h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--magenta-dark);
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--green-olive);
+        }
+
+        input[type="text"], input[type="date"], textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-family: 'Lora', serif;
+            font-size: 1rem;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--pink);
+            box-shadow: 0 0 5px rgba(191, 94, 139, 0.3);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: var(--magenta-dark);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: var(--text-dark);
+        }
+
+        .success-msg {
+            display: none;
+            background-color: var(--green-light);
+            color: var(--text-dark);
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 1rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="admin-container">
+        <h2>Adicionar Novo Texto</h2>
+        <p style="text-align:center; margin-top:-1rem; margin-bottom:1.5rem;">
+            <a href="textos.html" style="font-family:'Lora',serif; color:var(--green-olive); font-size:0.95rem; text-decoration:none;">
+                ← Ver todos os textos publicados
+            </a>
+        </p>
+        <form id="post-form">
+            <div class="form-group">
+                <label for="post-title">Título do Texto</label>
+                <input type="text" id="post-title" required placeholder="Ex: A magia da escrita">
+            </div>
+            <div class="form-group">
+                <label for="post-date">Data</label>
+                <!-- Formatted to visually match what you'd enter, for simplicity using text, but could use date picker -->
+                <input type="text" id="post-date" required placeholder="Ex: 31 de Maio, 2026">
+            </div>
+            <div class="form-group">
+                <label for="post-content">Conteúdo (Resumo ou Texto Completo)</label>
+                <textarea id="post-content" required placeholder="Escreva seu texto aqui..."></textarea>
+            </div>
+            <button type="submit" class="btn">Publicar no Site</button>
+            <div class="success-msg" id="success-msg">Texto publicado com sucesso! Redirecionando para a página de Textos...</div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('post-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Get values
+            const title = document.getElementById('post-title').value;
+            const date = document.getElementById('post-date').value;
+            const content = document.getElementById('post-content').value;
+
+            // Create new post object
+            const newPost = { title, date, content };
+
+            // Fetch existing posts from LocalStorage or use an empty array
+            let posts = JSON.parse(localStorage.getItem('lise_blog_posts')) || [];
+
+            // Add new post to the beginning of the array
+            posts.unshift(newPost);
+
+            // Save back to LocalStorage
+            localStorage.setItem('lise_blog_posts', JSON.stringify(posts));
+
+            // Show success message and reset form
+            document.getElementById('success-msg').style.display = 'block';
+            this.reset();
+
+            // Redirect to textos page after 1.5s
+            setTimeout(() => {
+                window.location.href = 'textos.html';
+            }, 1500);
+
+            // Hide success message after 3 seconds
+            setTimeout(() => {
+                document.getElementById('success-msg').style.display = 'none';
+            }, 3000);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Personagens | Autora Elis</title>
+    <!-- Reaproveitando o CSS Global -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/menu.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    
+    <!-- CSS Individual desta tela -->
+    <style>
+        .personagens-header { 
+            text-align: center; 
+            padding: 4rem 20px 2rem; 
+        }
+        
+        .personagens-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
+            gap: 2.5rem; 
+            padding: 0 5% 5rem; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+        }
+        
+        .card-personagem { 
+            background: #fff; 
+            border-radius: 15px; 
+            padding: 3rem 2rem; 
+            text-align: center; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.04); 
+            border-top: 6px solid var(--pink); 
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card-personagem:hover { 
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(166, 33, 95, 0.1); /* Sombra levemente magenta no hover */
+        }
+        
+        .foto-personagem { 
+            width: 180px; 
+            height: 180px; 
+            object-fit: cover; 
+            border-radius: 50%; 
+            border: 5px solid var(--green-light); 
+            margin-bottom: 1.5rem; 
+        }
+        
+        .nome-personagem { 
+            font-family: 'Cinzel', serif; 
+            font-size: 2.2rem; 
+            color: var(--magenta-dark); 
+            margin-bottom: 0.2rem; 
+        }
+        
+        .tag-personagem { 
+            font-family: 'Great Vibes', cursive; 
+            font-size: 1.6rem; 
+            color: var(--green-olive); 
+            display: block; 
+            margin-bottom: 1.5rem; 
+        }
+        
+        .desc-personagem { 
+            color: #444; 
+            font-size: 1rem; 
+            line-height: 1.7; 
+        }
+    </style>
+</head>
+<body>
+    <!-- Radial Floating Menu -->
+            <section class="menu menu--circle">
+      <input type="checkbox" id="menu__active"/>
+      <label for="menu__active" class="menu__active">
+        <div class="menu__toggle"><div class="icon"><div class="hamburger"></div></div></div>
+        <input type="radio" name="arrow--up" id="degree--up-0"/>
+        <input type="radio" name="arrow--up" id="degree--up-1"/>
+        <input type="radio" name="arrow--up" id="degree--up-2"/>
+        <div class="menu__listings"><ul class="circle">
+            <li><div class="placeholder"><div class="upside"><a href="../index.html" class="button" title="Página Inicial"><i class="fa-solid fa-house"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="sobreAutora.html" class="button" title="Sobre a Autora"><i class="fa-solid fa-user-pen"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="livros.html" class="button" title="Obras"><i class="fa-solid fa-book-open-reader"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="personagens.html" class="button" title="Personagens"><i class="fa-solid fa-masks-theater"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="textos.html" class="button" title="Textos &amp; Inspirações"><i class="fa-solid fa-feather-pointed"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="onde_comprar.html" class="button" title="Onde Comprar"><i class="fa-solid fa-bag-shopping"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="playlists.html" class="button" title="Playlists"><i class="fa-solid fa-headphones"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="depoimentos.html" class="button" title="Depoimentos"><i class="fa-solid fa-star"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="contato.html" class="button" title="Contato"><i class="fa-regular fa-paper-plane"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="https://instagram.com/" target="_blank" class="button" title="Instagram"><i class="fa-brands fa-instagram"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="favoritos.html" class="button" title="Favoritos"><i class="fa-solid fa-heart"></i></a></div></div></li>
+        </ul></div>
+        <div class="menu__arrow menu__arrow--top"><ul><li>
+            <label for="degree--up-0"><div class="arrow"></div></label>
+            <label for="degree--up-1"><div class="arrow"></div></label>
+            <label for="degree--up-2"><div class="arrow"></div></label>
+        </li></ul></div>
+      </label>
+    </section>
+
+    <header>
+        <h1>AUTORA ELIS</h1>
+        <div class="cursive">Romance & Fantasia</div>
+    </header>
+    <!-- Marquee Ribbon -->
+    <div class="marquee-wrapper">
+        <div class="marquee-content">
+            <span class="marquee-text">✿ LITERATURA ROMÂNTICA ✿</span>
+            <span class="marquee-text">CRIANDO MUNDOS</span>
+            <span class="marquee-text">✿ EMOÇÕES REAIS ✿</span>
+            <span class="marquee-text">FICÇÃO APAIXONANTE</span>
+            <span class="marquee-text">✿ LITERATURA ROMÂNTICA ✿</span>
+            <span class="marquee-text">CRIANDO MUNDOS</span>
+            <span class="marquee-text">✿ EMOÇÕES REAIS ✿</span>
+            <span class="marquee-text">FICÇÃO APAIXONANTE</span>
+        </div>
+    </div>
+
+    <div class="personagens-header">
+        <h2 style="font-family: 'Cinzel'; color: var(--magenta-dark); font-size: 2.5rem;">Galeria de Personagens</h2>
+        <span class="cursive" style="color: var(--green-olive); font-size: 2rem;">As almas por trás das histórias...</span>
+    </div>
+
+    <section class="personagens-grid">
+        <!-- Personagem 1 -->
+        <div class="card-personagem">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400" alt="Clary" class="foto-personagem">
+            <h3 class="nome-personagem">Clary</h3>
+            <span class="tag-personagem">Uma alma destemida</span>
+            <p class="desc-personagem">Com um espírito indomável e um segredo escondido nas entrelinhas de sua linhagem, ela é a luz nas sombras. Uma protagonista que descobre sua força em meio ao caos de um mundo oculto.</p>
+        </div>
+
+        <!-- Personagem 2 -->
+        <div class="card-personagem">
+            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=400" alt="Jace" class="foto-personagem">
+            <h3 class="nome-personagem">Jace</h3>
+            <span class="tag-personagem">Marcado pelo destino</span>
+            <p class="desc-personagem">Um guerreiro letal com um coração blindado. Treinado para lutar e não para sentir, ele descobrirá que o amor é a única magia que ele definitivamente não pode controlar.</p>
+        </div>
+
+        <!-- Personagem 3 -->
+        <div class="card-personagem">
+            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=400" alt="Magnus" class="foto-personagem">
+            <h3 class="nome-personagem">Magnus</h3>
+            <span class="tag-personagem">O guardião de memórias</span>
+            <p class="desc-personagem">Exótico, sábio e imortal. Ele viu séculos passarem e impérios ruírem, mas no fundo de seus olhos marcantes, nunca esqueceu o imenso valor de um verdadeiro amor.</p>
+        </div>
+    </section>
+
+    <footer>
+        <h2 style="margin-bottom: 1rem;">LISE ELIS</h2>
+        <span class="cursive">Obrigada por fazer parte do meu mundo.</span>
+    </footer>
+
+</body>
+</html>

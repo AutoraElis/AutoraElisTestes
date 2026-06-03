@@ -1,0 +1,212 @@
+/* --- Radial Floating Menu --- */
+.menu--circle {
+    position: fixed;
+    top: 110px; 
+    left: 110px; 
+    z-index: 1000;
+}
+#menu__active,
+.menu--circle input[type="radio"] {
+    display: none;
+    visibility: hidden;
+    appearance: none;
+    -webkit-appearance: none;
+    width: 0;
+    height: 0;
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.menu__active {
+    position: relative;
+    display: block;
+}
+
+.menu__toggle {
+    position: absolute;
+    top: 0;       
+    left: 0;      
+    width: 60px;
+    height: 60px;
+    background-color: var(--magenta-dark);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    z-index: 11;
+    transition: background-color 0.3s;
+}
+
+.menu__toggle:hover {
+    background-color: var(--green-olive);
+}
+
+.icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.hamburger {
+    position: relative;
+    width: 24px;
+    height: 2px;
+    background-color: var(--bg-light);
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.hamburger::before, .hamburger::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 24px;
+    height: 2px;
+    background-color: var(--bg-light);
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.hamburger::before { top: -8px; }
+.hamburger::after { bottom: -8px; }
+
+/* Active Menu Animation */
+#menu__active:checked ~ .menu__active .menu__toggle {
+    background-color: var(--green-olive);
+}
+
+/* Modificamos o ângulo final da animação de rotate(0deg) para rotate(130deg) */
+
+
+#menu__active:checked ~ .menu__active .hamburger { background-color: transparent; }
+#menu__active:checked ~ .menu__active .hamburger::before { top: 0; transform: rotate(45deg); }
+#menu__active:checked ~ .menu__active .hamburger::after { bottom: 0; transform: rotate(-45deg); }
+
+.menu__listings {
+    position: absolute;
+    top: -90px;   
+    left: -90px;  
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    transform: scale(0) rotate(-90deg);
+    transform-origin: center center;
+    transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    z-index: 10;
+}
+
+/* Retornamos a rotação para 0 graus, já que agora o círculo todo aparecerá */
+#menu__active:checked ~ .menu__active .menu__listings {
+    transform: scale(1) rotate(0deg);
+}
+
+
+.circle {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    border-radius: 50%;
+    list-style: none;
+    overflow: hidden;
+    background-color: var(--bg-light);
+    box-shadow: 0 10px 30px rgba(166, 33, 95, 0.3);
+    border: 4px solid var(--green-olive);
+}
+
+.circle li {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    height: 50%;
+    transform-origin: 0 100%;
+    border: 1px solid rgba(166, 33, 95, 0.1);
+}
+
+.circle li:nth-child(1)  { transform: rotate(0deg)       skewY(-57.2727deg); }
+.circle li:nth-child(2)  { transform: rotate(32.7273deg)  skewY(-57.2727deg); }
+.circle li:nth-child(3)  { transform: rotate(65.4545deg)  skewY(-57.2727deg); }
+.circle li:nth-child(4)  { transform: rotate(98.1818deg)  skewY(-57.2727deg); }
+.circle li:nth-child(5)  { transform: rotate(130.9091deg) skewY(-57.2727deg); }
+.circle li:nth-child(6)  { transform: rotate(163.6364deg) skewY(-57.2727deg); }
+.circle li:nth-child(7)  { transform: rotate(196.3636deg) skewY(-57.2727deg); }
+.circle li:nth-child(8)  { transform: rotate(229.0909deg) skewY(-57.2727deg); }
+.circle li:nth-child(9)  { transform: rotate(261.8182deg) skewY(-57.2727deg); }
+.circle li:nth-child(10) { transform: rotate(294.5455deg) skewY(-57.2727deg); }
+.circle li:nth-child(11) { transform: rotate(327.2727deg) skewY(-57.2727deg); }
+
+.placeholder {
+    position: absolute;
+    left: -100%;
+    width: 200%;
+    height: 200%;
+    text-align: center;
+    transform: skewY(57.2727deg) rotate(16.3636deg);
+    padding-top: 22px;
+}
+
+.upside {
+    transform: rotate(180deg);
+}
+
+.placeholder .button {
+    font-size: 1.2rem;
+    color: var(--magenta-dark);
+    text-decoration: none;
+    transition: color 0.3s;
+    display: inline-block;
+}
+
+.placeholder .button:hover { color: var(--pink); }
+
+.menu__arrow { display: none; }
+
+
+
+/* Força os links do menu a receberem o clique antes do botão de fechar */
+.placeholder .button {
+    position: relative;
+    z-index: 9999;
+    pointer-events: auto;
+}
+
+.circle li {
+    pointer-events: none; /* Evita que a área invisível do círculo roube o clique */
+}
+
+
+/* --- Responsividade do Menu Circular para Celulares --- */
+@media (max-width: 768px) {
+    /* Reposiciona o menu para não ocupar tanto espaço (opcional: manter no topo ou mover para baixo) */
+    .menu--circle {
+        top: 80px; 
+        left: 80px;
+    }
+
+    /* Reduz o tamanho do botão principal */
+    .menu__toggle {
+        width: 50px;
+        height: 50px;
+    }
+
+    /* Reduz o diâmetro da roda do menu para não vazar da tela */
+    .menu__listings {
+        top: -65px;  /* Ajuste matemático para centralizar a nova roda no botão menor */
+        left: -65px;
+        width: 180px;
+        height: 180px;
+    }
+
+    /* Ajusta a distância dos ícones em relação à borda */
+    .placeholder {
+        padding-top: 15px; 
+    }
+
+    /* Diminui o tamanho da fonte (dos ícones) para caberem sem sobreposição */
+    .placeholder .button {
+        font-size: 1rem;
+    }
+}

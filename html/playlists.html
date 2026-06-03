@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playlists | Autora Elis</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/menu.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <style>
+        .page-hero { text-align:center; padding:4.5rem 5% 2.5rem; }
+        .page-hero h2 { font-family:'Cinzel',serif; color:var(--magenta-dark); font-size:2.8rem; margin-bottom:.4rem; }
+        .page-hero .sub { font-family:'Great Vibes',cursive; font-size:2.2rem; color:var(--green-olive); display:block; margin-bottom:1rem; }
+        .page-hero p { color:#666; max-width:600px; margin:0 auto; font-size:1rem; line-height:1.7; }
+
+        .playlists-grid {
+            display:grid;
+            grid-template-columns:repeat(auto-fill,minmax(340px,1fr));
+            gap:2.5rem;
+            padding:3rem 5% 5rem;
+            max-width:1200px;
+            margin:0 auto;
+        }
+
+        .playlist-card {
+            background:#fff;
+            border-radius:16px;
+            overflow:hidden;
+            box-shadow:0 8px 24px rgba(0,0,0,.06);
+            transition:transform .3s, box-shadow .3s;
+        }
+        .playlist-card:hover { transform:translateY(-6px); box-shadow:0 14px 34px rgba(166,33,95,.12); }
+
+        .playlist-cover {
+            position:relative;
+            background:linear-gradient(135deg, var(--magenta-dark), var(--pink));
+            height:200px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+        }
+        .playlist-cover.green  { background:linear-gradient(135deg, var(--green-olive), var(--green-light)); }
+        .playlist-cover.dark   { background:linear-gradient(135deg, var(--text-dark), #4a3048); }
+        .playlist-cover.purple { background:linear-gradient(135deg, #6b3fa0, #a06bb0); }
+
+        .playlist-cover i { font-size:4rem; color:rgba(255,255,255,.85); }
+
+        .playlist-badge {
+            position:absolute;
+            top:14px; right:14px;
+            background:rgba(255,255,255,.2);
+            color:#fff;
+            font-family:'Cinzel',serif;
+            font-size:.7rem;
+            letter-spacing:1px;
+            padding:4px 12px;
+            border-radius:50px;
+            backdrop-filter:blur(4px);
+        }
+
+        .playlist-info { padding:1.8rem; }
+        .playlist-info h3 { font-family:'Cinzel',serif; color:var(--magenta-dark); font-size:1.3rem; margin-bottom:.3rem; }
+        .playlist-info .livro-ref { font-family:'Great Vibes',cursive; color:var(--green-olive); font-size:1.2rem; display:block; margin-bottom:.8rem; }
+        .playlist-info p { font-size:.93rem; color:#555; line-height:1.7; margin-bottom:1.4rem; }
+
+        .tracklist { list-style:none; margin-bottom:1.4rem; }
+        .tracklist li {
+            display:flex; align-items:center; gap:.7rem;
+            padding:.5rem 0;
+            border-bottom:1px solid #f0f0f0;
+            font-size:.88rem;
+            color:#444;
+        }
+        .tracklist li i { color:var(--pink); font-size:.8rem; flex-shrink:0; }
+
+        .btn-spotify {
+            display:flex; align-items:center; justify-content:center; gap:.7rem;
+            padding:12px 20px;
+            background:#1DB954;
+            color:#fff;
+            border-radius:50px;
+            text-decoration:none;
+            font-family:'Cinzel',serif;
+            font-size:.85rem;
+            letter-spacing:.5px;
+            transition:filter .25s;
+        }
+        .btn-spotify:hover { filter:brightness(1.1); }
+    </style>
+</head>
+<body>
+
+        <section class="menu menu--circle">
+      <input type="checkbox" id="menu__active"/>
+      <label for="menu__active" class="menu__active">
+        <div class="menu__toggle"><div class="icon"><div class="hamburger"></div></div></div>
+        <input type="radio" name="arrow--up" id="degree--up-0"/>
+        <input type="radio" name="arrow--up" id="degree--up-1"/>
+        <input type="radio" name="arrow--up" id="degree--up-2"/>
+        <div class="menu__listings"><ul class="circle">
+            <li><div class="placeholder"><div class="upside"><a href="../index.html" class="button" title="Página Inicial"><i class="fa-solid fa-house"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="sobreAutora.html" class="button" title="Sobre a Autora"><i class="fa-solid fa-user-pen"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="livros.html" class="button" title="Obras"><i class="fa-solid fa-book-open-reader"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="personagens.html" class="button" title="Personagens"><i class="fa-solid fa-masks-theater"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="textos.html" class="button" title="Textos &amp; Inspirações"><i class="fa-solid fa-feather-pointed"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="onde_comprar.html" class="button" title="Onde Comprar"><i class="fa-solid fa-bag-shopping"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="playlists.html" class="button" title="Playlists"><i class="fa-solid fa-headphones"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="depoimentos.html" class="button" title="Depoimentos"><i class="fa-solid fa-star"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="contato.html" class="button" title="Contato"><i class="fa-regular fa-paper-plane"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="https://instagram.com/" target="_blank" class="button" title="Instagram"><i class="fa-brands fa-instagram"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="favoritos.html" class="button" title="Favoritos"><i class="fa-solid fa-heart"></i></a></div></div></li>
+        </ul></div>
+        <div class="menu__arrow menu__arrow--top"><ul><li>
+            <label for="degree--up-0"><div class="arrow"></div></label>
+            <label for="degree--up-1"><div class="arrow"></div></label>
+            <label for="degree--up-2"><div class="arrow"></div></label>
+        </li></ul></div>
+      </label>
+    </section>
+
+    <header>
+        <h1>AUTORA ELIS</h1>
+        <div class="cursive">Romance & Fantasia</div>
+    </header>
+    <!-- Marquee Ribbon -->
+    <div class="marquee-wrapper">
+        <div class="marquee-content">
+            <span class="marquee-text">✿ LITERATURA ROMÂNTICA ✿</span>
+            <span class="marquee-text">CRIANDO MUNDOS</span>
+            <span class="marquee-text">✿ EMOÇÕES REAIS ✿</span>
+            <span class="marquee-text">FICÇÃO APAIXONANTE</span>
+            <span class="marquee-text">✿ LITERATURA ROMÂNTICA ✿</span>
+            <span class="marquee-text">CRIANDO MUNDOS</span>
+            <span class="marquee-text">✿ EMOÇÕES REAIS ✿</span>
+            <span class="marquee-text">FICÇÃO APAIXONANTE</span>
+        </div>
+    </div>
+
+    <div class="page-hero">
+        <h2>Playlists</h2>
+        <span class="sub">A trilha sonora das minhas histórias...</span>
+        <p>Cada livro tem uma alma musical. Essas são as playlists que me acompanharam enquanto eu escrevia — ouça e mergulhe ainda mais fundo nos universos que criei.</p>
+    </div>
+
+    <div class="playlists-grid">
+
+        <div class="playlist-card">
+            <div class="playlist-cover">
+                <i class="fa-solid fa-music"></i>
+                <span class="playlist-badge">28 músicas</span>
+            </div>
+            <div class="playlist-info">
+                <h3>O Acordo de Vidro</h3>
+                <span class="livro-ref">Trilha do livro</span>
+                <p>Tensão, segredos e escolhas impossíveis. Uma playlist de intensidade crescente para acompanhar cada capítulo.</p>
+                <ul class="tracklist">
+                    <li><i class="fa-solid fa-circle-play"></i> Coldplay — The Scientist</li>
+                    <li><i class="fa-solid fa-circle-play"></i> Lana Del Rey — Young and Beautiful</li>
+                    <li><i class="fa-solid fa-circle-play"></i> Hozier — Take Me to Church</li>
+                    <li><i class="fa-solid fa-circle-play"></i> Aurora — Runaway</li>
+                </ul>
+                <a href="https://open.spotify.com" target="_blank" class="btn-spotify">
+                    <i class="fa-brands fa-spotify"></i> Ouvir no Spotify
+                </a>
+            </div>
+        </div>
+
+        <div class="playlist-card">
+            <div class="playlist-cover green">
+                <i class="fa-solid fa-heart"></i>
+                <span class="playlist-badge">34 músicas</span>
+            </div>
+            <div class="playlist-info">
+                <h3>Raízes do Coração</h3>
+                <span class="livro-ref">Trilha do livro</span>
+                <p>Romance atemporal entre passado e presente. Sons que atravessam décadas e emoções que não envelhecem.</p>
+                <ul class="tracklist">
+                    <li><i class="fa-solid fa-circle-play"></i> Ed Sheeran — Perfect</li>
+                    <li><i class="fa-solid fa-circle-play"></i> Adele — Someone Like You</li>
+                    <li><i class="fa-solid fa-circle-play"></i> Taylor Swift — Lover</li>
+                    <li><i class="fa-solid fa-circle-play"></i> John Legend — All of Me</li>
+                </ul>
+                <a href="https://open.spotify.com" target="_blank" class="btn-spotify">
+                    <i class="fa-brands fa-spotify"></i> Ouvir no Spotify
+                </a>
+            </div>
+        </div>
+
+        <div class="playlist-card">
+            <div class="playlist-cover dark">
+                <i class="fa-solid fa-moon"></i>
+                <span class="playlist-badge">22 músicas</span>
+            </div>
+            <div class="playlist-info">
+                <h3>Luzes da Cidade</h3>
+                <span class="livro-ref">Trilha do livro</span>
+                <p>Noites urbanas, encontros improváveis e luzes que piscam no horizonte. Uma playlist para leituras noturnas.</p>
+                <ul class="tracklist">
+                    <li><i class="fa-solid fa-circle-play"></i> The Weeknd — Blinding Lights</li>
+                    <li><i class="fa-solid fa-circle-play"></i> Billie Eilish — lovely</li>
+                    <li><i class="fa-solid fa-circle-play"></i> Dua Lipa — Levitating</li>
+                    <li><i class="fa-solid fa-circle-play"></i> Harry Styles — Watermelon Sugar</li>
+                </ul>
+                <a href="https://open.spotify.com" target="_blank" class="btn-spotify">
+                    <i class="fa-brands fa-spotify"></i> Ouvir no Spotify
+                </a>
+            </div>
+        </div>
+
+        <div class="playlist-card">
+            <div class="playlist-cover purple">
+                <i class="fa-solid fa-feather-pointed"></i>
+                <span class="playlist-badge">Escrita</span>
+            </div>
+            <div class="playlist-info">
+                <h3>Hora de Escrever</h3>
+                <span class="livro-ref">Playlist da autora</span>
+                <p>Essa é a playlist que coloco no repeat quando estou escrevendo. Sons instrumentais e letras suaves que não distraem — só inspiram.</p>
+                <ul class="tracklist">
+                    <li><i class="fa-solid fa-circle-play"></i> Max Richter — On the Nature of Daylight</li>
+                    <li><i class="fa-solid fa-circle-play"></i> Ludovico Einaudi — Experience</li>
+                    <li><i class="fa-solid fa-circle-play"></i> Bon Iver — Skinny Love</li>
+                    <li><i class="fa-solid fa-circle-play"></i> Novo Amor — Anchor</li>
+                </ul>
+                <a href="https://open.spotify.com" target="_blank" class="btn-spotify">
+                    <i class="fa-brands fa-spotify"></i> Ouvir no Spotify
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <h2 style="margin-bottom:1rem;">LISE ELIS</h2>
+        <span class="cursive">Obrigada por fazer parte do meu mundo.</span>
+    </footer>
+
+</body>
+</html>

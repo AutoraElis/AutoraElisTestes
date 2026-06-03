@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onde Comprar | Autora Elis</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/menu.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <style>
+        .page-hero { text-align:center; padding:4.5rem 5% 2.5rem; }
+        .page-hero h2 { font-family:'Cinzel',serif; color:var(--magenta-dark); font-size:2.8rem; margin-bottom:.4rem; }
+        .page-hero .sub { font-family:'Great Vibes',cursive; font-size:2.2rem; color:var(--green-olive); display:block; margin-bottom:1rem; }
+
+        .livros-grid {
+            display:grid;
+            grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+            gap:2.5rem;
+            padding:2rem 5% 4rem;
+            max-width:1200px;
+            margin:0 auto;
+        }
+        .livro-compra {
+            background:#fff;
+            border-radius:16px;
+            overflow:hidden;
+            box-shadow:0 8px 24px rgba(0,0,0,.06);
+            border-bottom:5px solid var(--magenta-dark);
+            transition:transform .3s;
+        }
+        .livro-compra:hover { transform:translateY(-8px); }
+        .livro-compra img { width:100%; height:380px; object-fit:cover; }
+        .livro-info { padding:1.8rem; }
+        .livro-info h3 { font-family:'Cinzel',serif; color:var(--magenta-dark); font-size:1.5rem; margin-bottom:.5rem; }
+        .livro-info p { font-size:.95rem; color:#555; margin-bottom:1.5rem; line-height:1.7; }
+
+        .lojas { display:flex; flex-direction:column; gap:.8rem; }
+        .loja-btn {
+            display:flex; align-items:center; gap:.8rem;
+            padding:12px 18px;
+            border-radius:50px;
+            text-decoration:none;
+            font-family:'Cinzel',serif;
+            font-size:.85rem;
+            letter-spacing:.5px;
+            transition:filter .25s, transform .2s;
+        }
+        .loja-btn:hover { filter:brightness(1.1); transform:translateX(4px); }
+        .loja-btn i { font-size:1.1rem; }
+        .btn-amazon { background:#FF9900; color:#111; }
+        .btn-amazon i { color:#111; }
+        .btn-estante { background:#2c7a3a; color:#fff; }
+        .btn-skoob   { background:#4a4e9c; color:#fff; }
+        .btn-outros  { background:var(--magenta-dark); color:#fff; }
+
+        .banner-strip {
+            background:var(--green-olive);
+            text-align:center;
+            padding:3rem 5%;
+            margin-bottom:3rem;
+        }
+        .banner-strip h3 { font-family:'Cinzel',serif; color:#fff; font-size:1.8rem; margin-bottom:.5rem; }
+        .banner-strip p  { color:var(--green-light); font-size:1rem; }
+    </style>
+</head>
+<body>
+
+        <section class="menu menu--circle">
+      <input type="checkbox" id="menu__active"/>
+      <label for="menu__active" class="menu__active">
+        <div class="menu__toggle"><div class="icon"><div class="hamburger"></div></div></div>
+        <input type="radio" name="arrow--up" id="degree--up-0"/>
+        <input type="radio" name="arrow--up" id="degree--up-1"/>
+        <input type="radio" name="arrow--up" id="degree--up-2"/>
+        <div class="menu__listings"><ul class="circle">
+            <li><div class="placeholder"><div class="upside"><a href="../index.html" class="button" title="Página Inicial"><i class="fa-solid fa-house"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="sobreAutora.html" class="button" title="Sobre a Autora"><i class="fa-solid fa-user-pen"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="livros.html" class="button" title="Obras"><i class="fa-solid fa-book-open-reader"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="personagens.html" class="button" title="Personagens"><i class="fa-solid fa-masks-theater"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="textos.html" class="button" title="Textos &amp; Inspirações"><i class="fa-solid fa-feather-pointed"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="onde_comprar.html" class="button" title="Onde Comprar"><i class="fa-solid fa-bag-shopping"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="playlists.html" class="button" title="Playlists"><i class="fa-solid fa-headphones"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="depoimentos.html" class="button" title="Depoimentos"><i class="fa-solid fa-star"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="contato.html" class="button" title="Contato"><i class="fa-regular fa-paper-plane"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="https://instagram.com/" target="_blank" class="button" title="Instagram"><i class="fa-brands fa-instagram"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="favoritos.html" class="button" title="Favoritos"><i class="fa-solid fa-heart"></i></a></div></div></li>
+        </ul></div>
+        <div class="menu__arrow menu__arrow--top"><ul><li>
+            <label for="degree--up-0"><div class="arrow"></div></label>
+            <label for="degree--up-1"><div class="arrow"></div></label>
+            <label for="degree--up-2"><div class="arrow"></div></label>
+        </li></ul></div>
+      </label>
+    </section>
+
+    <header>
+        <h1>AUTORA ELIS</h1>
+        <div class="cursive">Romance & Fantasia</div>
+    </header>
+    <!-- Marquee Ribbon -->
+    <div class="marquee-wrapper">
+        <div class="marquee-content">
+            <span class="marquee-text">✿ LITERATURA ROMÂNTICA ✿</span>
+            <span class="marquee-text">CRIANDO MUNDOS</span>
+            <span class="marquee-text">✿ EMOÇÕES REAIS ✿</span>
+            <span class="marquee-text">FICÇÃO APAIXONANTE</span>
+            <span class="marquee-text">✿ LITERATURA ROMÂNTICA ✿</span>
+            <span class="marquee-text">CRIANDO MUNDOS</span>
+            <span class="marquee-text">✿ EMOÇÕES REAIS ✿</span>
+            <span class="marquee-text">FICÇÃO APAIXONANTE</span>
+        </div>
+    </div>
+
+    <div class="page-hero">
+        <h2>Onde Comprar</h2>
+        <span class="sub">Leve minhas histórias para casa...</span>
+    </div>
+
+    <div class="banner-strip">
+        <h3>Disponível nas principais livrarias</h3>
+        <p>Escolha sua plataforma favorita e comece a ler hoje mesmo</p>
+    </div>
+
+    <div class="livros-grid">
+
+        <div class="livro-compra">
+            <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&q=80&w=600" alt="O Acordo de Vidro">
+            <div class="livro-info">
+                <h3>O Acordo de Vidro</h3>
+                <p>Uma história envolvente sobre escolhas e destinos entrelaçados nas sombras.</p>
+                <div class="lojas">
+                    <a href="#" class="loja-btn btn-amazon"><i class="fa-brands fa-amazon"></i> Comprar na Amazon</a>
+                    <a href="#" class="loja-btn btn-estante"><i class="fa-solid fa-store"></i> Estante Virtual</a>
+                    <a href="#" class="loja-btn btn-skoob"><i class="fa-solid fa-book"></i> Adicionar no Skoob</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="livro-compra">
+            <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&q=80&w=600" alt="Raízes do Coração">
+            <div class="livro-info">
+                <h3>Raízes do Coração</h3>
+                <p>O passado e o presente colidem num romance que desafia as leis do tempo.</p>
+                <div class="lojas">
+                    <a href="#" class="loja-btn btn-amazon"><i class="fa-brands fa-amazon"></i> Comprar na Amazon</a>
+                    <a href="#" class="loja-btn btn-estante"><i class="fa-solid fa-store"></i> Estante Virtual</a>
+                    <a href="#" class="loja-btn btn-skoob"><i class="fa-solid fa-book"></i> Adicionar no Skoob</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="livro-compra">
+            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&q=80&w=600" alt="Luzes da Cidade">
+            <div class="livro-info">
+                <h3>Luzes da Cidade</h3>
+                <p>Dois estranhos, uma metrópole vibrante e um encontro que mudará tudo.</p>
+                <div class="lojas">
+                    <a href="#" class="loja-btn btn-amazon"><i class="fa-brands fa-amazon"></i> Comprar na Amazon</a>
+                    <a href="#" class="loja-btn btn-estante"><i class="fa-solid fa-store"></i> Estante Virtual</a>
+                    <a href="#" class="loja-btn btn-skoob"><i class="fa-solid fa-book"></i> Adicionar no Skoob</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <h2 style="margin-bottom:1rem;">LISE ELIS</h2>
+        <span class="cursive">Obrigada por fazer parte do meu mundo.</span>
+    </footer>
+
+</body>
+</html>

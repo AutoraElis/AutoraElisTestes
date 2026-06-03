@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Depoimentos | Autora Elis</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/menu.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <style>
+        .page-hero { text-align:center; padding:4.5rem 5% 1rem; }
+        .page-hero h2 { font-family:'Cinzel',serif; color:var(--magenta-dark); font-size:2.8rem; margin-bottom:.4rem; }
+        .page-hero .sub { font-family:'Great Vibes',cursive; font-size:2.2rem; color:var(--green-olive); display:block; margin-bottom:1rem; }
+
+        /* Stars summary banner */
+        .stars-banner {
+            background:var(--green-olive);
+            text-align:center;
+            padding:2.5rem 5%;
+            margin-bottom:3rem;
+        }
+        .stars-banner .rating-big { font-size:3.5rem; font-family:'Cinzel',serif; color:#fff; line-height:1; }
+        .stars-banner .stars { color:#FFD700; font-size:1.5rem; margin:.4rem 0; display:block; letter-spacing:4px; }
+        .stars-banner p { color:var(--green-light); font-size:.95rem; }
+
+        /* Grid */
+        .dep-grid {
+            display:grid;
+            grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+            gap:2rem;
+            padding:0 5% 2rem;
+            max-width:1200px;
+            margin:0 auto;
+        }
+
+        .dep-card {
+            background:#fff;
+            border-radius:16px;
+            padding:2rem;
+            box-shadow:0 8px 24px rgba(0,0,0,.06);
+            border-left:5px solid var(--pink);
+            transition:transform .3s;
+            position:relative;
+        }
+        .dep-card:hover { transform:translateY(-5px); }
+
+        .dep-quote-icon {
+            position:absolute;
+            top:1.2rem; right:1.5rem;
+            font-size:3rem;
+            color:var(--green-light);
+            opacity:.4;
+            line-height:1;
+        }
+
+        .dep-stars { color:#FFD700; font-size:.95rem; margin-bottom:1rem; letter-spacing:2px; }
+        .dep-text { font-size:1rem; color:#444; line-height:1.8; margin-bottom:1.5rem; font-style:italic; }
+
+        .dep-author { display:flex; align-items:center; gap:.8rem; }
+        .dep-avatar {
+            width:46px; height:46px; border-radius:50%;
+            background:var(--green-light);
+            display:flex; align-items:center; justify-content:center;
+            font-family:'Cinzel',serif; color:#fff; font-size:1.1rem;
+            flex-shrink:0;
+        }
+        .dep-name { font-family:'Cinzel',serif; color:var(--magenta-dark); font-size:.95rem; }
+        .dep-meta { font-size:.78rem; color:#999; }
+
+        /* Destaque card */
+        .dep-card.destaque { border-left-color:var(--magenta-dark); border-top:3px solid var(--magenta-dark); }
+        .destaque-badge {
+            display:inline-block;
+            background:var(--magenta-dark);
+            color:#fff;
+            font-family:'Cinzel',serif;
+            font-size:.65rem;
+            letter-spacing:1px;
+            padding:3px 10px;
+            border-radius:50px;
+            margin-bottom:.8rem;
+        }
+
+        /* Form section */
+        .deixe-dep {
+            background:var(--green-light);
+            padding:4rem 5%;
+            text-align:center;
+            margin-top:3rem;
+        }
+        .deixe-dep h3 { font-family:'Cinzel',serif; color:var(--magenta-dark); font-size:2rem; margin-bottom:.5rem; }
+        .deixe-dep .sub2 { font-family:'Great Vibes',cursive; font-size:1.8rem; color:var(--text-dark); display:block; margin-bottom:2rem; }
+
+        .dep-form {
+            max-width:600px;
+            margin:0 auto;
+            background:#fff;
+            padding:2.5rem;
+            border-radius:16px;
+            box-shadow:0 8px 24px rgba(0,0,0,.08);
+            text-align:left;
+        }
+        .dep-form .fg { margin-bottom:1.2rem; }
+        .dep-form label { display:block; margin-bottom:.4rem; color:var(--green-olive); font-weight:bold; font-size:.9rem; }
+        .dep-form input, .dep-form textarea, .dep-form select {
+            width:100%; padding:11px 14px;
+            border:1px solid #ddd; border-radius:8px;
+            font-family:'Lora',serif; font-size:.95rem;
+            color:var(--text-dark); outline:none;
+            transition:border-color .3s;
+        }
+        .dep-form input:focus, .dep-form textarea:focus, .dep-form select:focus { border-color:var(--pink); }
+        .dep-form textarea { resize:vertical; min-height:110px; }
+        .dep-form .star-picker { display:flex; gap:.4rem; font-size:1.5rem; cursor:pointer; }
+        .dep-form .star-picker span { color:#ddd; transition:color .2s; }
+        .dep-form .star-picker span.active { color:#FFD700; }
+        .btn-dep {
+            width:100%; padding:13px;
+            background:var(--magenta-dark); color:#fff;
+            border:none; border-radius:8px;
+            font-family:'Cinzel',serif; font-size:1rem;
+            cursor:pointer; transition:background .3s;
+        }
+        .btn-dep:hover { background:var(--text-dark); }
+        .dep-success {
+            display:none; text-align:center;
+            padding:1rem; background:var(--green-light);
+            border-radius:8px; margin-top:1rem;
+            font-family:'Cinzel',serif; color:var(--text-dark);
+        }
+    </style>
+</head>
+<body>
+
+        <section class="menu menu--circle">
+      <input type="checkbox" id="menu__active"/>
+      <label for="menu__active" class="menu__active">
+        <div class="menu__toggle"><div class="icon"><div class="hamburger"></div></div></div>
+        <input type="radio" name="arrow--up" id="degree--up-0"/>
+        <input type="radio" name="arrow--up" id="degree--up-1"/>
+        <input type="radio" name="arrow--up" id="degree--up-2"/>
+        <div class="menu__listings"><ul class="circle">
+            <li><div class="placeholder"><div class="upside"><a href="../index.html" class="button" title="Página Inicial"><i class="fa-solid fa-house"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="sobreAutora.html" class="button" title="Sobre a Autora"><i class="fa-solid fa-user-pen"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="livros.html" class="button" title="Obras"><i class="fa-solid fa-book-open-reader"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="personagens.html" class="button" title="Personagens"><i class="fa-solid fa-masks-theater"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="textos.html" class="button" title="Textos &amp; Inspirações"><i class="fa-solid fa-feather-pointed"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="onde_comprar.html" class="button" title="Onde Comprar"><i class="fa-solid fa-bag-shopping"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="playlists.html" class="button" title="Playlists"><i class="fa-solid fa-headphones"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="depoimentos.html" class="button" title="Depoimentos"><i class="fa-solid fa-star"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="contato.html" class="button" title="Contato"><i class="fa-regular fa-paper-plane"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="https://instagram.com/" target="_blank" class="button" title="Instagram"><i class="fa-brands fa-instagram"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="favoritos.html" class="button" title="Favoritos"><i class="fa-solid fa-heart"></i></a></div></div></li>
+        </ul></div>
+        <div class="menu__arrow menu__arrow--top"><ul><li>
+            <label for="degree--up-0"><div class="arrow"></div></label>
+            <label for="degree--up-1"><div class="arrow"></div></label>
+            <label for="degree--up-2"><div class="arrow"></div></label>
+        </li></ul></div>
+      </label>
+    </section>
+
+    <header>
+        <h1>AUTORA ELIS</h1>
+        <div class="cursive">Romance & Fantasia</div>
+    </header>
+    <!-- Marquee Ribbon -->
+    <div class="marquee-wrapper">
+        <div class="marquee-content">
+            <span class="marquee-text">✿ LITERATURA ROMÂNTICA ✿</span>
+            <span class="marquee-text">CRIANDO MUNDOS</span>
+            <span class="marquee-text">✿ EMOÇÕES REAIS ✿</span>
+            <span class="marquee-text">FICÇÃO APAIXONANTE</span>
+            <span class="marquee-text">✿ LITERATURA ROMÂNTICA ✿</span>
+            <span class="marquee-text">CRIANDO MUNDOS</span>
+            <span class="marquee-text">✿ EMOÇÕES REAIS ✿</span>
+            <span class="marquee-text">FICÇÃO APAIXONANTE</span>
+        </div>
+    </div>
+
+    <div class="page-hero">
+        <h2>Depoimentos</h2>
+        <span class="sub">O que os leitores dizem...</span>
+    </div>
+
+    <div class="stars-banner">
+        <div class="rating-big">4.9</div>
+        <span class="stars">★★★★★</span>
+        <p>Avaliação média com base em mais de 200 leitores</p>
+    </div>
+
+    <div class="dep-grid" id="dep-grid">
+
+        <div class="dep-card destaque">
+            <span class="destaque-badge">⭐ Destaque</span>
+            <div class="dep-stars">★★★★★</div>
+            <p class="dep-text">"O Acordo de Vidro me prendeu do início ao fim. Nunca li um livro tão rápido em toda a minha vida. A Lise tem um dom para criar tensão e romance ao mesmo tempo — cada página era uma montanha-russa de emoções!"</p>
+            <div class="dep-author">
+                <div class="dep-avatar">M</div>
+                <div>
+                    <div class="dep-name">Mariana Costa</div>
+                    <div class="dep-meta">São Paulo, SP · O Acordo de Vidro</div>
+                </div>
+            </div>
+            <span class="dep-quote-icon">"</span>
+        </div>
+
+        <div class="dep-card">
+            <div class="dep-stars">★★★★★</div>
+            <p class="dep-text">"Raízes do Coração me fez chorar três vezes. A história do casal principal é tão bem construída que parece real. Recomendo para todos que gostam de romance com profundidade."</p>
+            <div class="dep-author">
+                <div class="dep-avatar" style="background:var(--pink)">J</div>
+                <div>
+                    <div class="dep-name">Juliana Ferreira</div>
+                    <div class="dep-meta">Rio de Janeiro, RJ · Raízes do Coração</div>
+                </div>
+            </div>
+            <span class="dep-quote-icon">"</span>
+        </div>
+
+        <div class="dep-card">
+            <div class="dep-stars">★★★★★</div>
+            <p class="dep-text">"A escrita da Lise é cinematográfica. Enquanto lia Luzes da Cidade, eu conseguia ver cada cena na minha mente. É um talento raro saber criar imagens com palavras assim."</p>
+            <div class="dep-author">
+                <div class="dep-avatar" style="background:var(--magenta-dark)">A</div>
+                <div>
+                    <div class="dep-name">Ana Beatriz Lima</div>
+                    <div class="dep-meta">Belo Horizonte, MG · Luzes da Cidade</div>
+                </div>
+            </div>
+            <span class="dep-quote-icon">"</span>
+        </div>
+
+        <div class="dep-card">
+            <div class="dep-stars">★★★★☆</div>
+            <p class="dep-text">"Os personagens da Lise são inesquecíveis. O Jace ficou na minha cabeça por semanas depois que terminei o livro. É o tipo de história que você fecha o livro mas não consegue fechar na mente."</p>
+            <div class="dep-author">
+                <div class="dep-avatar" style="background:var(--green-olive)">C</div>
+                <div>
+                    <div class="dep-name">Camila Rocha</div>
+                    <div class="dep-meta">Curitiba, PR · O Acordo de Vidro</div>
+                </div>
+            </div>
+            <span class="dep-quote-icon">"</span>
+        </div>
+
+        <div class="dep-card">
+            <div class="dep-stars">★★★★★</div>
+            <p class="dep-text">"Li os três livros em uma semana. Simplesmente não consegui parar. O universo que a Lise criou é rico, coerente e viciante. Já estou ansiosa pelo próximo lançamento!"</p>
+            <div class="dep-author">
+                <div class="dep-avatar" style="background:#9b59b6">P</div>
+                <div>
+                    <div class="dep-name">Patrícia Mendes</div>
+                    <div class="dep-meta">Fortaleza, CE · Todos os livros</div>
+                </div>
+            </div>
+            <span class="dep-quote-icon">"</span>
+        </div>
+
+        <div class="dep-card" id="reader-deps-container"></div>
+
+    </div>
+
+    <!-- Deixe seu depoimento -->
+    <section class="deixe-dep">
+        <h3>Deixe seu Depoimento</h3>
+        <span class="sub2">Sua opinião me inspira a escrever mais</span>
+
+        <div class="dep-form">
+            <div class="fg">
+                <label>Seu nome</label>
+                <input type="text" id="dep-nome" placeholder="Como devo te chamar?">
+            </div>
+            <div class="fg">
+                <label>Cidade</label>
+                <input type="text" id="dep-cidade" placeholder="Ex: São Paulo, SP">
+            </div>
+            <div class="fg">
+                <label>Livro lido</label>
+                <select id="dep-livro">
+                    <option value="">Selecione o livro...</option>
+                    <option>O Acordo de Vidro</option>
+                    <option>Raízes do Coração</option>
+                    <option>Luzes da Cidade</option>
+                    <option>Todos os livros</option>
+                </select>
+            </div>
+            <div class="fg">
+                <label>Avaliação</label>
+                <div class="star-picker" id="star-picker">
+                    <span data-v="1">★</span>
+                    <span data-v="2">★</span>
+                    <span data-v="3">★</span>
+                    <span data-v="4">★</span>
+                    <span data-v="5">★</span>
+                </div>
+            </div>
+            <div class="fg">
+                <label>Seu depoimento</label>
+                <textarea id="dep-texto" placeholder="Conte o que achou do livro..."></textarea>
+            </div>
+            <button class="btn-dep" id="btn-dep-submit">Enviar Depoimento</button>
+            <div class="dep-success" id="dep-success">Obrigada! Seu depoimento foi recebido com carinho. 💕</div>
+        </div>
+    </section>
+
+    <footer>
+        <h2 style="margin-bottom:1rem;">LISE ELIS</h2>
+        <span class="cursive">Obrigada por fazer parte do meu mundo.</span>
+    </footer>
+
+    <script>
+        // Star picker
+        let selectedStars = 5;
+        const stars = document.querySelectorAll('#star-picker span');
+        stars.forEach(s => {
+            s.addEventListener('mouseenter', () => {
+                const v = +s.dataset.v;
+                stars.forEach(x => x.classList.toggle('active', +x.dataset.v <= v));
+            });
+            s.addEventListener('click', () => { selectedStars = +s.dataset.v; });
+        });
+        document.getElementById('star-picker').addEventListener('mouseleave', () => {
+            stars.forEach(x => x.classList.toggle('active', +x.dataset.v <= selectedStars));
+        });
+        // init
+        stars.forEach(x => x.classList.toggle('active', +x.dataset.v <= selectedStars));
+
+        // Submit
+        document.getElementById('btn-dep-submit').addEventListener('click', () => {
+            const nome   = document.getElementById('dep-nome').value.trim();
+            const cidade = document.getElementById('dep-cidade').value.trim();
+            const livro  = document.getElementById('dep-livro').value;
+            const texto  = document.getElementById('dep-texto').value.trim();
+            if (!nome || !texto || !livro) { alert('Por favor, preencha nome, livro e depoimento.'); return; }
+
+            const dep = { nome, cidade, livro, texto, stars: selectedStars };
+            let deps = JSON.parse(localStorage.getItem('lise_depoimentos')) || [];
+            deps.unshift(dep);
+            localStorage.setItem('lise_depoimentos', JSON.stringify(deps));
+
+            document.getElementById('dep-success').style.display = 'block';
+            document.getElementById('dep-nome').value = '';
+            document.getElementById('dep-cidade').value = '';
+            document.getElementById('dep-livro').value = '';
+            document.getElementById('dep-texto').value = '';
+            selectedStars = 5;
+            stars.forEach(x => x.classList.add('active'));
+
+            renderReaderDeps();
+            setTimeout(() => document.getElementById('dep-success').style.display = 'none', 4000);
+        });
+
+        // Render reader deps
+        function renderReaderDeps() {
+            const deps = JSON.parse(localStorage.getItem('lise_depoimentos')) || [];
+            const container = document.getElementById('reader-deps-container');
+            if (deps.length === 0) { container.style.display = 'none'; return; }
+            container.style.display = 'block';
+            container.innerHTML = deps.map(d => `
+                <div style="margin-bottom:1.5rem; padding-bottom:1.5rem; border-bottom:1px solid #f0f0f0;">
+                    <div class="dep-stars">${'★'.repeat(d.stars)}${'☆'.repeat(5-d.stars)}</div>
+                    <p class="dep-text">"${d.texto}"</p>
+                    <div class="dep-author">
+                        <div class="dep-avatar" style="background:var(--pink)">${d.nome[0].toUpperCase()}</div>
+                        <div>
+                            <div class="dep-name">${d.nome}</div>
+                            <div class="dep-meta">${d.cidade ? d.cidade + ' · ' : ''}${d.livro}</div>
+                        </div>
+                    </div>
+                </div>`).join('');
+        }
+
+        renderReaderDeps();
+    </script>
+
+</body>
+</html>

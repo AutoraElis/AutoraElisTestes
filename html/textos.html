@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Textos & Inspirações | Autora Elis</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/menu.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* ── Page Header ── */
+        .textos-hero {
+            text-align: center;
+            padding: 4.5rem 5% 2rem;
+        }
+        .textos-hero h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--magenta-dark);
+            font-size: 2.8rem;
+            margin-bottom: 0.4rem;
+        }
+        .textos-hero .sub {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.2rem;
+            color: var(--green-olive);
+            display: block;
+            margin-bottom: 2rem;
+        }
+
+        /* ── Decorative ribbon ── */
+        .ribbon {
+            background-color: var(--pink);
+            padding: 12px 0;
+            overflow: hidden;
+            margin-bottom: 3.5rem;
+        }
+        .ribbon-inner {
+            display: flex;
+            white-space: nowrap;
+            animation: marquee 22s linear infinite;
+        }
+        .ribbon-inner span {
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            color: var(--bg-light);
+            letter-spacing: 3px;
+            padding: 0 30px;
+        }
+        @keyframes marquee {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ── Search / filter bar ── */
+        .search-bar {
+            display: flex;
+            justify-content: center;
+            padding: 0 5% 2.5rem;
+        }
+        .search-bar input {
+            width: 100%;
+            max-width: 560px;
+            padding: 12px 20px;
+            border: 2px solid var(--green-light);
+            border-radius: 50px;
+            font-family: 'Lora', serif;
+            font-size: 1rem;
+            background: #fff;
+            color: var(--text-dark);
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .search-bar input:focus {
+            border-color: var(--pink);
+        }
+
+        /* ── Posts grid ── */
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 2.5rem;
+            padding: 0 5% 5rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* ── Post card ── */
+        .post-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 2.2rem 2rem;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--pink);
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+        .post-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 34px rgba(166,33,95,0.12);
+        }
+
+        .post-date {
+            font-size: 0.82rem;
+            color: var(--green-olive);
+            font-style: italic;
+        }
+
+        .post-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.35rem;
+            color: var(--magenta-dark);
+            line-height: 1.4;
+        }
+
+        .post-excerpt {
+            font-size: 0.97rem;
+            color: #555;
+            line-height: 1.7;
+            flex: 1;
+        }
+
+        .post-read-more {
+            align-self: flex-start;
+            color: var(--pink);
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            padding: 0;
+            transition: color 0.2s;
+        }
+        .post-read-more:hover { color: var(--magenta-dark); }
+
+        /* Delete button */
+        .post-delete {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            background: none;
+            border: none;
+            color: #ccc;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .post-delete:hover { color: var(--magenta-dark); }
+
+        /* ── Empty state ── */
+        .empty-state {
+            text-align: center;
+            padding: 5rem 2rem 6rem;
+            grid-column: 1 / -1;
+        }
+        .empty-state i {
+            font-size: 3.5rem;
+            color: var(--green-light);
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+        .empty-state h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--magenta-dark);
+            font-size: 1.6rem;
+            margin-bottom: 0.6rem;
+        }
+        .empty-state p { color: #888; }
+        .empty-state a {
+            display: inline-block;
+            margin-top: 1.5rem;
+            padding: 10px 30px;
+            background: var(--magenta-dark);
+            color: #fff;
+            border-radius: 50px;
+            font-family: 'Cinzel', serif;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+        }
+        .empty-state a:hover { background: var(--green-olive); }
+
+        /* ── Lightbox (full post view) ── */
+        .lightbox-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(44,53,45,0.72);
+            z-index: 9000;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+        .lightbox-overlay.open { display: flex; }
+
+        .lightbox-box {
+            background: #fff;
+            border-radius: 18px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 3rem;
+            position: relative;
+            border-top: 6px solid var(--magenta-dark);
+            animation: fadeUp 0.3s ease;
+        }
+        @keyframes fadeUp {
+            from { opacity:0; transform: translateY(30px); }
+            to   { opacity:1; transform: translateY(0); }
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 16px; right: 20px;
+            background: none; border: none;
+            font-size: 1.6rem;
+            color: #aaa; cursor: pointer;
+            transition: color 0.2s;
+        }
+        .lightbox-close:hover { color: var(--magenta-dark); }
+
+        .lightbox-date {
+            font-size: 0.85rem;
+            color: var(--green-olive);
+            font-style: italic;
+            margin-bottom: 0.6rem;
+        }
+        .lightbox-title {
+            font-family: 'Cinzel', serif;
+            color: var(--magenta-dark);
+            font-size: 1.9rem;
+            margin-bottom: 1.6rem;
+            line-height: 1.3;
+        }
+        .lightbox-content {
+            font-size: 1.05rem;
+            line-height: 1.85;
+            color: var(--text-dark);
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Radial Floating Menu -->
+            <section class="menu menu--circle">
+      <input type="checkbox" id="menu__active"/>
+      <label for="menu__active" class="menu__active">
+        <div class="menu__toggle"><div class="icon"><div class="hamburger"></div></div></div>
+        <input type="radio" name="arrow--up" id="degree--up-0"/>
+        <input type="radio" name="arrow--up" id="degree--up-1"/>
+        <input type="radio" name="arrow--up" id="degree--up-2"/>
+        <div class="menu__listings"><ul class="circle">
+            <li><div class="placeholder"><div class="upside"><a href="../index.html" class="button" title="Página Inicial"><i class="fa-solid fa-house"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="sobreAutora.html" class="button" title="Sobre a Autora"><i class="fa-solid fa-user-pen"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="livros.html" class="button" title="Obras"><i class="fa-solid fa-book-open-reader"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="personagens.html" class="button" title="Personagens"><i class="fa-solid fa-masks-theater"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="textos.html" class="button" title="Textos &amp; Inspirações"><i class="fa-solid fa-feather-pointed"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="onde_comprar.html" class="button" title="Onde Comprar"><i class="fa-solid fa-bag-shopping"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="playlists.html" class="button" title="Playlists"><i class="fa-solid fa-headphones"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="depoimentos.html" class="button" title="Depoimentos"><i class="fa-solid fa-star"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="contato.html" class="button" title="Contato"><i class="fa-regular fa-paper-plane"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="https://instagram.com/" target="_blank" class="button" title="Instagram"><i class="fa-brands fa-instagram"></i></a></div></div></li>
+            <li><div class="placeholder"><div class="upside"><a href="favoritos.html" class="button" title="Favoritos"><i class="fa-solid fa-heart"></i></a></div></div></li>
+        </ul></div>
+        <div class="menu__arrow menu__arrow--top"><ul><li>
+            <label for="degree--up-0"><div class="arrow"></div></label>
+            <label for="degree--up-1"><div class="arrow"></div></label>
+            <label for="degree--up-2"><div class="arrow"></div></label>
+        </li></ul></div>
+      </label>
+    </section>
+
+    <header>
+        <h1>AUTORA ELIS</h1>
+        <div class="cursive">Romance & Fantasia</div>
+    </header>
+    <!-- Marquee Ribbon -->
+    <div class="marquee-wrapper">
+        <div class="marquee-content">
+            <span class="marquee-text">✿ LITERATURA ROMÂNTICA ✿</span>
+            <span class="marquee-text">CRIANDO MUNDOS</span>
+            <span class="marquee-text">✿ EMOÇÕES REAIS ✿</span>
+            <span class="marquee-text">FICÇÃO APAIXONANTE</span>
+            <span class="marquee-text">✿ LITERATURA ROMÂNTICA ✿</span>
+            <span class="marquee-text">CRIANDO MUNDOS</span>
+            <span class="marquee-text">✿ EMOÇÕES REAIS ✿</span>
+            <span class="marquee-text">FICÇÃO APAIXONANTE</span>
+        </div>
+    </div>
+
+    <div class="textos-hero">
+        <h2>Textos &amp; Inspirações</h2>
+        <span class="sub">Palavras que ficam na alma...</span>
+    </div>
+
+
+
+    <!-- Search -->
+    <div class="search-bar">
+        <input type="text" id="search-input" placeholder="Buscar por título ou conteúdo...">
+    </div>
+
+    <!-- Posts -->
+    <div class="posts-grid" id="posts-grid"></div>
+
+    <!-- Lightbox -->
+    <div class="lightbox-overlay" id="lightbox">
+        <div class="lightbox-box">
+            <button class="lightbox-close" id="lightbox-close"><i class="fa-solid fa-xmark"></i></button>
+            <p class="lightbox-date" id="lb-date"></p>
+            <h2 class="lightbox-title" id="lb-title"></h2>
+            <div class="lightbox-content" id="lb-content"></div>
+        </div>
+    </div>
+
+    <footer>
+        <h2 style="margin-bottom: 1rem;">LISE ELIS</h2>
+        <span class="cursive">Obrigada por fazer parte do meu mundo.</span>
+    </footer>
+
+    <script>
+        const STORAGE_KEY = 'lise_blog_posts';
+        const grid = document.getElementById('posts-grid');
+        const searchInput = document.getElementById('search-input');
+
+        // ── Lightbox ──
+        const lightbox = document.getElementById('lightbox');
+        document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+        function openLightbox(post) {
+            document.getElementById('lb-date').textContent = post.date;
+            document.getElementById('lb-title').textContent = post.title;
+            document.getElementById('lb-content').textContent = post.content;
+            lightbox.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeLightbox() {
+            lightbox.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        // ── Render ──
+        function renderPosts(posts) {
+            grid.innerHTML = '';
+
+            if (posts.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fa-solid fa-feather-pointed"></i>
+                        <h3>Nenhum texto publicado ainda</h3>
+                        <p>Adicione textos pelo painel da autora e eles aparecerão aqui.</p>
+                        <a href="admin_autora.html" target="_blank">Ir para o Painel</a>
+                    </div>`;
+                return;
+            }
+
+            posts.forEach((post, index) => {
+                const realIndex = getRealIndex(post);
+                const excerpt = post.content.length > 180
+                    ? post.content.slice(0, 180).trimEnd() + '…'
+                    : post.content;
+
+                const card = document.createElement('article');
+                card.className = 'post-card';
+                card.innerHTML = `
+                    <button class="post-delete" title="Excluir texto" data-index="${realIndex}">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                    <span class="post-date">${post.date}</span>
+                    <h3 class="post-title">${post.title}</h3>
+                    <p class="post-excerpt">${excerpt}</p>
+                    <button class="post-read-more">Ler texto completo →</button>`;
+
+                card.querySelector('.post-read-more').addEventListener('click', () => openLightbox(post));
+                card.querySelector('.post-title').addEventListener('click', () => openLightbox(post));
+
+                card.querySelector('.post-delete').addEventListener('click', e => {
+                    e.stopPropagation();
+                    if (confirm(`Excluir "${post.title}"?`)) {
+                        deletePost(realIndex);
+                    }
+                });
+
+                grid.appendChild(card);
+            });
+        }
+
+        function getRealIndex(post) {
+            const all = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            return all.findIndex(p => p.title === post.title && p.date === post.date && p.content === post.content);
+        }
+
+        function deletePost(index) {
+            let posts = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            posts.splice(index, 1);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+            loadAndRender();
+        }
+
+        // ── Load + filter ──
+        function loadAndRender(query = '') {
+            let posts = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            if (query.trim()) {
+                const q = query.toLowerCase();
+                posts = posts.filter(p =>
+                    p.title.toLowerCase().includes(q) ||
+                    p.content.toLowerCase().includes(q)
+                );
+            }
+            renderPosts(posts);
+        }
+
+        searchInput.addEventListener('input', () => loadAndRender(searchInput.value));
+
+        // Listen for changes from the admin panel (same origin)
+        window.addEventListener('storage', e => {
+            if (e.key === STORAGE_KEY) loadAndRender(searchInput.value);
+        });
+
+        // Initial render
+        loadAndRender();
+    </script>
+
+</body>
+</html>
